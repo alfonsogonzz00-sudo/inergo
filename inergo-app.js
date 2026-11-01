@@ -165,7 +165,8 @@
     experiencia:  [420, 630, 840],
     reflexion:    [360, 540],
     conocimiento: [500, 700, 940],
-    extreme:      [300, 450, 680, 1020]
+    extreme:      [300, 450, 680, 1020],
+    casacala:     [440, 550, 660, 880]
   };
 
   const Sound = {
@@ -2127,7 +2128,8 @@
     experiencia: "+50 XP · se apunta en pendientes, sin cronómetro",
     reflexion: "+15 XP · cronómetro",
     conocimiento: "+20 XP · investigar 10 min y hablar 1 min",
-    extreme: "+40 XP · cronómetro · válido en cualquier ciudad"
+    extreme: "+40 XP · cronómetro · válido en cualquier ciudad",
+    casacala: "+30 XP · cronómetro · solo sale en su chip"
   };
 
   function updateAdminFormForCategory(){

@@ -17,7 +17,7 @@
 })(typeof self !== "undefined" ? self : this, function(){
   "use strict";
 
-  const APP_VERSION = "2.4.0";
+  const APP_VERSION = "2.5.0";
   const STORAGE_KEY = "inergo_data_v1"; // NO cambiar: contiene el progreso de los usuarios
   const SCHEMA_VERSION = 2;
 
@@ -30,9 +30,12 @@
     { id:"experiencia", label:"EXPERIENCIA" },
     { id:"reflexion", label:"REFLEXIÓN" },
     { id:"conocimiento", label:"CONOCIMIENTO" },
-    { id:"extreme", label:"EXTREME" }
+    { id:"extreme", label:"EXTREME" },
+    { id:"casacala", label:"CASA DE CALA" }
   ];
-  const STAT_KEYS = ["espontanea","experiencia","reflexion","conocimiento","extreme"];
+  const STAT_KEYS = ["espontanea","experiencia","reflexion","conocimiento","extreme","casacala"];
+  // Categorías privadas: solo salen si eliges su chip (nunca en «Todos» ni en «Sorpréndeme»).
+  const PRIVATE_CATEGORIES = ["casacala"];
   // Los retos personalizados no pueden ser de "Conocimiento" (mecánica de dos fases propia).
   const CUSTOM_CATEGORIES = ["espontanea","experiencia","reflexion"];
   const CUSTOM_DURATIONS = [120, 300, 600, 900, 1800, 3600];
@@ -196,10 +199,14 @@
     mk("extreme-012","Invita a un café a un desconocido y pregúntale qué haría él si fuese tú hoy.","extreme",1200,40),
     mk("extreme-013","Haz una pregunta en voz alta a todo un bar o cafetería, y no te vayas hasta que alguien te conteste.","extreme",600,40),
     mk("extreme-014","Pide a un desconocido que te lleve al sitio más bonito que conozca cerca de aquí y que te haga una foto allí.","extreme",1800,40),
-    mk("extreme-015","Pide a un desconocido que te grabe mientras cuentas a cámara por qué estás aquí hoy y qué te da miedo.","extreme",600,40)
+    mk("extreme-015","Pide a un desconocido que te grabe mientras cuentas a cámara por qué estás aquí hoy y qué te da miedo.","extreme",600,40),
+
+    // CASA DE CALA — categoría privada para jugar en grupo. Cronómetro y +30 XP.
+    mk("casacala-001","Partida de cartas semidesnudos. Nadie se vuelve a vestir hasta que termine la partida.","casacala",1800,30),
+    mk("casacala-002","Partido de FIFA. Quien pierda invita a pizza a todos esta noche. Sin revancha y sin excusas.","casacala",1800,30)
   ];
 
-  /* El catálogo vivo viene de Supabase (ver js/inergo-cloud.js). Estos 117
+  /* El catálogo vivo viene de Supabase (ver js/inergo-cloud.js). Estos 119
      retos son la copia de serie: se usan la primera vez sin conexión o si
      el servidor no responde. */
   let catalog = DEFAULT_CHALLENGES;
@@ -232,7 +239,7 @@
       xp: 0,
       streak: 0,
       lastCompletedDate: null,
-      stats: { espontanea:0, experiencia:0, reflexion:0, conocimiento:0, extreme:0 },
+      stats: { espontanea:0, experiencia:0, reflexion:0, conocimiento:0, extreme:0, casacala:0 },
       selectedCategory: "todos"
     };
   }
@@ -397,8 +404,8 @@
      2b. CATÁLOGO REMOTO (filas de la tabla public.challenges)
   ========================================================= */
   const CATALOG_ID = /^[a-z0-9-]{1,80}$/;
-  const CATEGORY_TYPE = { espontanea:"timer", reflexion:"timer", experiencia:"pending", conocimiento:"research", extreme:"timer" };
-  const CATEGORY_POINTS = { espontanea:20, experiencia:50, reflexion:15, conocimiento:20, extreme:40 };
+  const CATEGORY_TYPE = { espontanea:"timer", reflexion:"timer", experiencia:"pending", conocimiento:"research", extreme:"timer", casacala:"timer" };
+  const CATEGORY_POINTS = { espontanea:20, experiencia:50, reflexion:15, conocimiento:20, extreme:40, casacala:30 };
 
   // Convierte una fila de la base de datos al formato que usa la app.
   // Devuelve null si la fila no es coherente (nunca debería pasar: la base
@@ -536,7 +543,7 @@
   }
 
   function poolFor(data, categoryId){
-    return allActiveChallenges(data).filter(c => categoryId === "todos" || c.category === categoryId);
+    return allActiveChallenges(data).filter(c => categoryId === "todos" ? !PRIVATE_CATEGORIES.includes(c.category) : c.category === categoryId);
   }
 
   /* Modo pruebas: reto fijo por categoría, para preparar grabaciones.
@@ -689,7 +696,7 @@
 
   return {
     APP_VERSION, STORAGE_KEY, SCHEMA_VERSION, challengeFromDraw, cleanEvidenceUrl, cleanUsername,
-    CATEGORIES, STAT_KEYS, CUSTOM_CATEGORIES, CUSTOM_DURATIONS, CUSTOM_CHALLENGE_POINTS,
+    CATEGORIES, STAT_KEYS, PRIVATE_CATEGORIES, CUSTOM_CATEGORIES, CUSTOM_DURATIONS, CUSTOM_CHALLENGE_POINTS,
     DEFAULT_CHALLENGES, MICROCOPY, SPIN_PHRASE, HISTORY_LIMIT, RECENT_LIMIT,
     mk, mkP, mkK,
     defaultData, normalizeData,

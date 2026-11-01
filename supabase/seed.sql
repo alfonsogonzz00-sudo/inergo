@@ -138,3 +138,9 @@ insert into public.challenges (id, text, category, duration_type, duration_secon
   ('extreme-014', 'Pide a un desconocido que te lleve al sitio más bonito que conozca cerca de aquí y que te haga una foto allí.', 'extreme', 'timer', 1800, null, null, 40, true, 1240),
   ('extreme-015', 'Pide a un desconocido que te grabe mientras cuentas a cámara por qué estás aquí hoy y qué te da miedo.', 'extreme', 'timer', 600, null, null, 40, true, 1250)
 on conflict (id) do nothing;
+
+-- v2.5.0 · Categoría CASA DE CALA (privada: no entra en «Todos»)
+insert into public.challenges (id, text, category, duration_type, duration_seconds, research_seconds, talk_seconds, points, active, sort_order) values
+  ('casacala-001', 'Partida de cartas semidesnudos. Nadie se vuelve a vestir hasta que termine la partida.', 'casacala', 'timer', 1800, null, null, 30, true, 1310),
+  ('casacala-002', 'Partido de FIFA. Quien pierda invita a pizza a todos esta noche. Sin revancha y sin excusas.', 'casacala', 'timer', 1800, null, null, 30, true, 1320)
+on conflict (id) do nothing;

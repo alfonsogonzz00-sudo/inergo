@@ -1,5 +1,11 @@
 # Cambios
 
+## v2.5.0
+
+- **Nueva categoría CASA DE CALA** para jugar en grupo: partida de cartas semidesnudos y partido de FIFA donde quien pierde invita a pizza. Cronómetro de 30 min y +30 XP.
+- Es **privada**: solo sale si eliges su chip. No entra en «Todos» ni en «Sorpréndeme», ni en el móvil ni en el servidor.
+- Base de datos: migración `20261101200000_categoria_casa_de_cala.sql` (aplicada) y los 2 retos en `seed.sql`.
+
 ## v2.4.0
 
 - **Nueva categoría EXTREME.** 15 retos que se hacen hoy, en cualquier ciudad del mundo y casi siempre con desconocidos: que un desconocido elija tu próxima comida, que sea él quien pulse PLAY, regatear en una tienda, llegar a un sitio sin mapas… Cronómetro y +40 XP, timbre de revelación propio.
